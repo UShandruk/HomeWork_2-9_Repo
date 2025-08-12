@@ -5,28 +5,13 @@ public class Program {
 
     public static void Login(String login, String password)
     {
-        try {
-            if(login.length() > 20 || !Pattern.matches("[a-zA-Z_0-9]*", login))
-            {
-                throw new WrongLoginException();
-            }
-            if(!Pattern.matches("[a-zA-Z_0-9]*", password))
-            {
-                throw new WrongPasswordException();
-            }
-        }
-        catch (WrongLoginException e)
+        if (login.length() > 20 || !Pattern.matches("[a-zA-Z_0-9]*", login))
         {
-            System.out.println(e.getMessage());
+            throw new WrongLoginException();
         }
-        catch (WrongPasswordException e)
+        if (!Pattern.matches("[a-zA-Z_0-9]*", password))
         {
-            System.out.println(e.getMessage());
-        }
-        finally
-        {
-            System.out.println("Выполнено штатное завершение программы.");
-            System.out.println();
+            throw new WrongPasswordException();
         }
     }
 }
